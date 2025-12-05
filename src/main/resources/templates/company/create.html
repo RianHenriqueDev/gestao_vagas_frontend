@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Cadastro de Company</title>
+</head>
+
+<body class="bg-sky-950 min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-gray-800/30 backdrop-blur-lg border border-gray-700 rounded-2xl 
+                shadow-2xl w-full max-w-6xl p-10 flex flex-col lg:flex-row items-center 
+                justify-between gap-10">
+
+        <!-- Lado esquerdo -->
+        <div class="flex-1 flex items-center justify-center">
+            <h1 class="text-white text-center font-extrabold leading-tight tracking-wide">
+                <span class="block text-4xl md:text-5xl">GESTÃO DE</span>
+                <span class="block text-4xl md:text-5xl text-green-600">VAGAS</span>
+                <span class="block text-4xl md:text-5xl text-yellow-600">EMPRESAS</span>
+            </h1>
+        </div>
+
+        <!-- Lado direito -->
+        <div class="flex-1 bg-zinc-950/80 p-10 rounded-xl shadow-xl max-w-xl w-full">
+
+            <h2 class="text-xl text-white font-semibold text-center mb-6">
+                Empresa crie seu cadastro gratuitamente
+            </h2>
+
+            <form id="submitForm" th:action="@{/company/create}" method="post" th:object="${company}" 
+                  class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- Coluna 1 -->
+                <input type="text" th:field="*{username}" placeholder="Usuário"
+                       class="bg-gray-100 p-3 rounded-lg text-gray-900 text-lg focus:ring-2 focus:ring-green-600 outline-none">
+
+                <input type="text" th:field="*{name}" placeholder="Nome da empresa"
+                       class="bg-gray-100 p-3 rounded-lg text-gray-900 text-lg focus:ring-2 focus:ring-green-600 outline-none">
+
+                <input type="email" th:field="*{email}" placeholder="E-mail corporativo"
+                       class="bg-gray-100 p-3 rounded-lg text-gray-900 text-lg focus:ring-2 focus:ring-green-600 outline-none">
+
+                <input type="text" th:field="*{website}" placeholder="Website"
+                       class="bg-gray-100 p-3 rounded-lg text-gray-900 text-lg focus:ring-2 focus:ring-green-600 outline-none">
+
+                <input type="password" id="password" th:field="*{password}" placeholder="Senha"
+                       class="bg-gray-100 p-3 rounded-lg text-gray-900 text-lg focus:ring-2 focus:ring-green-600 outline-none">
+
+                <input type="password" id="confirmPassword" placeholder="Confirmar senha"
+                       class="bg-gray-100 p-3 rounded-lg text-gray-900 text-lg focus:ring-2 focus:ring-green-600 outline-none">
+
+                <!-- Descrição ocupa 2 colunas -->
+                <textarea th:field="*{description}" placeholder="Breve descrição da empresa"
+                          class="md:col-span-2 bg-gray-100 p-3 rounded-lg text-gray-900 text-lg h-28 resize-none focus:ring-2 focus:ring-green-600 outline-none"></textarea>
+
+                <!-- Erros em linha completa -->
+                <p id="password_error" class="md:col-span-2 text-red-400 text-sm hidden">
+                    As senhas não conferem
+                </p>
+
+                <p th:if="${error_message}" th:text="${error_message}" 
+                   class="md:col-span-2 text-red-400 text-sm"></p>
+
+                <!-- Botão ocupa 2 colunas -->
+                <button class="md:col-span-2 bg-green-700 hover:bg-green-600 transition p-3 rounded-lg 
+                               text-white font-semibold text-lg shadow-md">
+                    Cadastre-se
+                </button>
+
+                <p class="mt-4 text-white ">
+                Já tem uma conta? <a href="/company/login" class="md:col-span-2 text-center text-green-300 hover:text-green-900 transition"> Aperte aqui!</a>
+                </p>
+
+              
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+<script>
+    document.getElementById("submitForm").addEventListener("submit", (event) => {
+        let password = document.getElementById("password").value;
+        let confirm = document.getElementById("confirmPassword").value;
+
+        if (password !== confirm) {
+            document.getElementById("password_error").classList.remove("hidden");
+            event.preventDefault();
+        }
+    });
+</script>
+
+</html>

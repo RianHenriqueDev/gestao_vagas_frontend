@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Login da Company</title>
+
+</head>
+
+<body class="bg-sky-950 min-h-screen flex items-center justify-center p-4">
+
+    <form th:action="@{/company/signIn}" method="post"
+          class="flex flex-col lg:flex-row gap-16 bg-gray-800/40 backdrop-blur-lg border border-gray-700 rounded-xl p-10 shadow-xl max-w-4xl w-full">
+
+        <!-- Lado esquerdo -->
+        <div class="text-white text-5xl lg:text-6xl font-bold flex items-center justify-center lg:w-1/2">
+           <div class="flex items-center justify-center w-full">
+  <h1 class="text-white uppercase tracking-tight font-bold text-4xl md:text-6xl leading-tight text-center">
+    <span class="block md:inline">GESTÃO DE</span>
+    <span class="block md:inline text-green-600">VAGAS</span>
+    <span class="block md:inline text-yellow-600">EMPRESAS</span>
+  </h1>
+</div>
+
+</div>
+
+        </div>
+
+        <!-- Lado direito (formulário) -->
+        <div class="space-y-7 bg-zinc-950/80 p-10 rounded-lg w-full lg:w-1/2 shadow-lg">
+
+            <input type="text" name="username"
+                   class="bg-gray-100 text-gray-900 rounded-lg w-full block p-3 text-lg border border-transparent
+                   focus:outline-none focus:ring-2 focus:ring-green-600"
+                   placeholder="Usuário">
+
+            <input type="password" name="password"
+                   class="bg-gray-100 text-gray-900 rounded-lg w-full block p-3 text-lg border border-transparent
+                   focus:outline-none focus:ring-2 focus:ring-green-600"
+                   placeholder="Senha">
+
+            <!-- Mensagem de erro -->
+            <p class="text-red-400 text-sm" th:if="${error_message}" th:text="${error_message}"></p>
+
+            <button
+                class="bg-green-700 hover:bg-green-600 transition w-full p-3 rounded-lg text-white font-medium text-lg shadow-md">
+                Entrar
+            </button>
+
+            <a href="/company/create"
+               class="block text-center text-gray-300 hover:text-green-400 transition">
+               Crie sua conta
+            </a>
+        </div>
+
+    </form>
+
+</body>
+</html>
